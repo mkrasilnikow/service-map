@@ -18,11 +18,15 @@ import {
   MiniMap,
   ConnectionMode,
   useReactFlow,
+  reconnectEdge,
   type NodeTypes,
   type EdgeTypes,
   type Viewport,
+  type Connection,
 } from '@xyflow/react';
+import type { RFServiceEdge } from './types';
 import { ThemeContext } from './context/ThemeContext';
+import { GraphCallbacksContext } from './context/GraphCallbacksContext';
 import { ServiceNode } from './components/nodes/ServiceNode';
 import { NamespaceNode } from './components/nodes/NamespaceNode';
 import { ServiceEdge } from './components/edges/ServiceEdge';
@@ -191,6 +195,13 @@ function AppInner() {
     }
   }, [selectedServiceNodes, selectedEdges, setServiceNodes, setEdges]);
 
+  /* --- Edge reconnection (drag edge endpoint to a different node) --- */
+  const onReconnect = useCallback(
+    (oldEdge: RFServiceEdge, newConnection: Connection) =>
+      setEdges(eds => reconnectEdge(oldEdge, newConnection, eds) as RFServiceEdge[]),
+    [setEdges],
+  );
+
   /* --- Copy / Paste --- */
   const clipboardRef = useRef<RFServiceNode[]>([]);
   // Keep a ref to current serviceNodes to avoid stale closures in keydown handler
@@ -316,6 +327,7 @@ function AppInner() {
 
   return (
     <ThemeContext.Provider value={{ isDark }}>
+    <GraphCallbacksContext.Provider value={{ setEdges }}>
       <div className="app-root">
         <Toolbar
           hasSelection={hasSelection}
@@ -338,6 +350,7 @@ function AppInner() {
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
             onConnect={onConnect}
+            onReconnect={onReconnect}
             onMoveEnd={onMoveEnd}
             nodeTypes={NODE_TYPES}
             edgeTypes={EDGE_TYPES}
@@ -411,6 +424,7 @@ function AppInner() {
           <ImportModal onImport={handleImport} onClose={() => setShowImport(false)} />
         )}
       </div>
+    </GraphCallbacksContext.Provider>
     </ThemeContext.Provider>
   );
 }

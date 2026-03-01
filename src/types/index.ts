@@ -95,6 +95,9 @@ export interface ServiceNodeData extends Record<string, unknown> {
 export interface ServiceEdgeData extends Record<string, unknown> {
   integrationType?: IntegrationTypeKey;
   label?: string;
+  /** Absolute flow-coordinate position of the user-dragged bend point (quadratic bezier midpoint) */
+  bendX?: number;
+  bendY?: number;
 }
 
 /** Data stored inside a namespace background node */
