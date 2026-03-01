@@ -95,6 +95,8 @@ function graphEdgesToRF(graphEdges: GraphEdge[]): RFServiceEdge[] {
     id: e.id,
     source: e.source,
     target: e.target,
+    sourceHandle: 'right',
+    targetHandle: 'left',
     type: 'service' as const,
     data: {
       integrationType: e.type,
