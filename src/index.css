@@ -299,8 +299,7 @@ body {
   width: 240px;
   background: var(--sidebar-bg);
   border-left: 1px solid var(--border);
-  padding: 16px;
-  overflow-y: auto;
+  overflow: hidden;
   flex-shrink: 0;
 }
 .sidebar h4 {
