@@ -361,10 +361,10 @@ function AppInner() {
             fitViewOptions={{ padding: 0.15 }}
             minZoom={0.1}
             maxZoom={3}
-            style={{ background: 'var(--bg)' }}
+            style={{ background: 'var(--canvas-bg)' }}
           >
             <Background
-              color={isDark ? '#1e3a5f' : '#cbd5e1'}
+              color={isDark ? '#1e3a5f' : '#e2e8f0'}
               variant={BackgroundVariant.Dots}
               gap={28}
               size={1.5}

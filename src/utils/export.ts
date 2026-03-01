@@ -392,7 +392,7 @@ export async function downloadImage(isDark: boolean, nodes: GraphNode[]): Promis
   // Shift viewport so (minX, minY) maps to (0, 0) in the output image.
   // No extra scale — nodes render at their native CSS size, pixelRatio handles DPI.
   const dataUrl = await toPng(viewportEl, {
-    backgroundColor: isDark ? '#060b14' : '#f1f5f9',
+    backgroundColor: isDark ? '#060b14' : '#ffffff',
     width: imgW,
     height: imgH,
     pixelRatio: PIXEL_RATIO,

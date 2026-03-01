@@ -11,6 +11,7 @@
 :root,
 [data-theme='dark'] {
   --bg: #060b14;
+  --canvas-bg: #060b14;
   --toolbar-bg: #080f1a;
   --sidebar-bg: #080f1a;
   --border: #0f2040;
@@ -45,6 +46,7 @@
 /* ─── Light theme ─── */
 [data-theme='light'] {
   --bg: #f1f5f9;
+  --canvas-bg: #ffffff;
   --toolbar-bg: #ffffff;
   --sidebar-bg: #ffffff;
   --border: #cbd5e1;
