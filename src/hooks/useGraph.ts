@@ -104,34 +104,8 @@ function graphEdgesToRF(graphEdges: GraphEdge[]): RFServiceEdge[] {
   }));
 }
 
-// ─── Demo data ────────────────────────────────────────────────────────────────
-
-const DEMO_GRAPH_NODES: GraphNode[] = [
-  { id: 'api-gateway',           name: 'api-gateway',           type: 'spring-boot', x: 380,  y: 60  },
-  { id: 'user-service',          name: 'user-service',          type: 'spring-boot', x: 120,  y: 220 },
-  { id: 'order-service',         name: 'order-service',         type: 'spring-boot', x: 380,  y: 220 },
-  { id: 'notification-service',  name: 'notification-service',  type: 'nodejs',      x: 640,  y: 220 },
-  { id: 'redis-cache',           name: 'redis-cache',           type: 'redis',       x: 120,  y: 390 },
-  { id: 'kafka-cluster',         name: 'kafka-cluster',         type: 'kafka',       x: 380,  y: 390 },
-  { id: 'postgres-users',        name: 'postgres-users',        type: 'postgresql',  x: 120,  y: 540 },
-  { id: 'postgres-orders',       name: 'postgres-orders',       type: 'postgresql',  x: 380,  y: 540 },
-  { id: 'mongodb-notifications', name: 'mongodb-notifications', type: 'mongodb',     x: 640,  y: 390 },
-];
-
-const DEMO_GRAPH_EDGES: GraphEdge[] = [
-  { id: 'e1', source: 'api-gateway',          target: 'user-service',          type: 'REST'    },
-  { id: 'e2', source: 'api-gateway',          target: 'order-service',         type: 'REST'    },
-  { id: 'e3', source: 'api-gateway',          target: 'notification-service',  type: 'REST'    },
-  { id: 'e4', source: 'user-service',         target: 'redis-cache',           type: 'cache'   },
-  { id: 'e5', source: 'user-service',         target: 'postgres-users',        type: 'db'      },
-  { id: 'e6', source: 'order-service',        target: 'postgres-orders',       type: 'db'      },
-  { id: 'e7', source: 'order-service',        target: 'kafka-cluster',         type: 'pub/sub' },
-  { id: 'e8', source: 'kafka-cluster',        target: 'notification-service',  type: 'pub/sub' },
-  { id: 'e9', source: 'notification-service', target: 'mongodb-notifications', type: 'db'      },
-];
-
-const INITIAL_SERVICE_NODES = graphNodesToRF(DEMO_GRAPH_NODES);
-const INITIAL_EDGES = graphEdgesToRF(DEMO_GRAPH_EDGES);
+const INITIAL_SERVICE_NODES: RFServiceNode[] = [];
+const INITIAL_EDGES: RFServiceEdge[] = [];
 
 // ─── Persistence ───────────────────────────────────────────────────────────────
 
