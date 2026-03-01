@@ -26,7 +26,6 @@ const LABELS = {
   NODE_PROPS: 'NODE PROPERTIES',
   EDGE_PROPS: 'EDGE PROPERTIES',
   LEGEND: 'LEGEND',
-  HOW_TO_USE: 'HOW TO USE',
   STATS: 'STATS',
   NAME: 'NAME',
   TYPE: 'TYPE',
@@ -45,10 +44,6 @@ const LABELS = {
   REMOVE_NODE: '✕ REMOVE NODE',
   REMOVE_EDGE: '✕ REMOVE EDGE',
   NONE: '— none —',
-  HINT_SELECT: '↖ SELECT — click node/edge to edit. Drag to move.',
-  HINT_CONNECT: '⟿ CONNECT — click source, then target node.',
-  HINT_ADD: '+ ADD NODE — create a new service.',
-  HINT_DELETE: '⌦ Delete/Backspace — remove selected.',
 } as const;
 
 interface SidebarProps {
@@ -344,12 +339,29 @@ export function Sidebar({
               ))}
 
               <div style={{ borderTop: '1px solid var(--border)', marginTop: 12, paddingTop: 12 }}>
-                <h4>{LABELS.HOW_TO_USE}</h4>
+                <h4>KEYBOARD SHORTCUTS</h4>
                 <div className="hint">
-                  <div style={{ marginBottom: 4 }}>{LABELS.HINT_SELECT}</div>
-                  <div style={{ marginBottom: 4 }}>{LABELS.HINT_CONNECT}</div>
-                  <div style={{ marginBottom: 4 }}>{LABELS.HINT_ADD}</div>
-                  <div>{LABELS.HINT_DELETE}</div>
+                  {[
+                    ['Ctrl + A', 'Select all'],
+                    ['Ctrl + C', 'Copy selected nodes'],
+                    ['Ctrl + V', 'Paste nodes'],
+                    ['Delete', 'Delete selected'],
+                    ['Shift + Click', 'Multi-select'],
+                  ].map(([key, desc]) => (
+                    <div key={key} style={{ display: 'flex', gap: 6, marginBottom: 4, alignItems: 'baseline' }}>
+                      <code style={{
+                        background: 'var(--input-bg)',
+                        border: '1px solid var(--border)',
+                        borderRadius: 3,
+                        padding: '1px 4px',
+                        fontSize: 9,
+                        whiteSpace: 'nowrap',
+                        color: 'var(--accent)',
+                        flexShrink: 0,
+                      }}>{key}</code>
+                      <span style={{ fontSize: 10, color: 'var(--muted)' }}>{desc}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
