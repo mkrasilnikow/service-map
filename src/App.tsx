@@ -21,7 +21,6 @@ import {
   type EdgeTypes,
   type Viewport,
 } from '@xyflow/react';
-
 import { ThemeContext } from './context/ThemeContext';
 import { ServiceNode } from './components/nodes/ServiceNode';
 import { NamespaceNode } from './components/nodes/NamespaceNode';
@@ -34,7 +33,7 @@ import { ExportModal } from './components/modals/ExportModal';
 import { ImportModal } from './components/modals/ImportModal';
 import type { ImportResult } from './components/modals/ImportModal/ImportModal';
 import { toMermaid, toExcalidraw } from './utils/export';
-import type { NodeTypeKey, GraphNode, GraphEdge } from './types';
+import type { NodeTypeKey, GraphNode, GraphEdge, RFServiceNode } from './types';
 
 const THEME_KEY = 'service-map-theme';
 const VIEWPORT_KEY = 'service-map-viewport';
@@ -190,6 +189,56 @@ function AppInner() {
       setEdges(eds => eds.filter(e => !edgeIds.has(e.id)));
     }
   }, [selectedServiceNodes, selectedEdges, setServiceNodes, setEdges]);
+
+  /* --- Copy / Paste --- */
+  const clipboardRef = useRef<RFServiceNode[]>([]);
+  // Keep a ref to current serviceNodes to avoid stale closures in keydown handler
+  const serviceNodesRef = useRef(serviceNodes);
+  useEffect(() => { serviceNodesRef.current = serviceNodes; }, [serviceNodes]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Skip when user is typing in an input / textarea
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      // Ctrl+A — select all nodes and edges
+      if (e.ctrlKey && e.key === 'a') {
+        e.preventDefault();
+        setServiceNodes(nds => nds.map(n => ({ ...n, selected: true })));
+        setEdges(eds => eds.map(ed => ({ ...ed, selected: true })));
+        return;
+      }
+
+      // Ctrl+C — copy selected nodes
+      if (e.ctrlKey && e.key === 'c') {
+        const selected = serviceNodesRef.current.filter(n => n.selected);
+        if (selected.length > 0) clipboardRef.current = selected;
+        return;
+      }
+
+      // Ctrl+V — paste copied nodes with offset
+      if (e.ctrlKey && e.key === 'v') {
+        if (clipboardRef.current.length === 0) return;
+        const OFFSET = 40;
+        const newNodes: RFServiceNode[] = clipboardRef.current.map(n => ({
+          ...n,
+          id: `${n.id}-copy-${Math.random().toString(36).slice(2, 6)}`,
+          position: { x: n.position.x + OFFSET, y: n.position.y + OFFSET },
+          selected: true,
+        }));
+        setServiceNodes(nds => [
+          ...nds.map(n => ({ ...n, selected: false })),
+          ...newNodes,
+        ]);
+        setEdges(eds => eds.map(e => ({ ...e, selected: false })));
+        return;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [setServiceNodes, setEdges]);
 
   /* --- Add node from modal --- */
   const handleAddNode = useCallback(
