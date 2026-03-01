@@ -15,6 +15,7 @@ import {
   Background,
   BackgroundVariant,
   Controls,
+  MiniMap,
   ConnectionMode,
   useReactFlow,
   type NodeTypes,
@@ -361,6 +362,17 @@ function AppInner() {
                 border: '1px solid var(--border)',
                 borderRadius: 8,
               }}
+            />
+            <MiniMap
+              nodeColor={isDark ? '#1e3a5f' : '#cbd5e1'}
+              maskColor={isDark ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.5)'}
+              style={{
+                background: 'var(--sidebar-bg)',
+                border: '1px solid var(--border)',
+                borderRadius: 8,
+              }}
+              pannable
+              zoomable
             />
           </ReactFlow>
 
