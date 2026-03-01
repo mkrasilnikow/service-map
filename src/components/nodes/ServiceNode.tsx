@@ -8,6 +8,7 @@ export function ServiceNode({ data, selected }: NodeProps<RFServiceNode>) {
   const config = NODE_TYPES[(data.nodeType as NodeTypeKey) ?? 'external'] ?? NODE_TYPES.external;
   const bg = isDark ? config.bgDark : config.bgLight;
   const borderColor = isDark ? config.borderDark : config.borderLight;
+  const textColor = isDark ? config.color : config.textLight;
 
   return (
     <>
@@ -41,12 +42,12 @@ export function ServiceNode({ data, selected }: NodeProps<RFServiceNode>) {
         <div className="service-node-body">
           <span className="service-node-icon">{config.icon}</span>
           <div className="service-node-info">
-            <div className="service-node-name" style={{ color: config.color }}>
+            <div className="service-node-name" style={{ color: textColor }}>
               {data.name}
             </div>
             <div
               className="service-node-type"
-              style={{ color: config.color + (isDark ? '80' : 'aa') }}
+              style={{ color: textColor + (isDark ? '80' : 'bb') }}
             >
               {config.label.toUpperCase()}
             </div>

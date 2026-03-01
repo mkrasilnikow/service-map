@@ -29,7 +29,10 @@ export type IntegrationTypeKey =
  */
 export interface NodeTypeConfig {
   label: string;
+  /** Accent color — used for dark theme text, borders, glows */
   color: string;
+  /** Darker text color for use on light backgrounds (WCAG AA) */
+  textLight: string;
   bgLight: string;
   bgDark: string;
   borderLight: string;
