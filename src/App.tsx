@@ -402,6 +402,7 @@ function AppInner() {
             flowJson={liveFlowJson}
             excalidrawJson={excalidrawJson}
             isDark={isDark}
+            nodes={graphNodes}
             onClose={() => setShowExport(false)}
           />
         )}

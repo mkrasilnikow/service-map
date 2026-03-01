@@ -9,6 +9,7 @@
 
 import { useState } from 'react';
 import { downloadMermaid, downloadJson, downloadImage, downloadExcalidraw } from '../../../utils/export';
+import type { GraphNode } from '../../../types';
 
 const LABELS = {
   TITLE: '⬡ EXPORT',
@@ -30,10 +31,11 @@ interface ExportModalProps {
   flowJson: string;
   excalidrawJson: string;
   isDark: boolean;
+  nodes: GraphNode[];
   onClose: () => void;
 }
 
-export function ExportModal({ mermaid, flowJson, excalidrawJson, isDark, onClose }: ExportModalProps) {
+export function ExportModal({ mermaid, flowJson, excalidrawJson, isDark, nodes, onClose }: ExportModalProps) {
   const [imageLoading, setImageLoading] = useState(false);
 
   const copyToClipboard = (text: string) => {
@@ -44,7 +46,7 @@ export function ExportModal({ mermaid, flowJson, excalidrawJson, isDark, onClose
     if (imageLoading) return;
     setImageLoading(true);
     try {
-      await downloadImage(isDark);
+      await downloadImage(isDark, nodes);
     } finally {
       setImageLoading(false);
     }

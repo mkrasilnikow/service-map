@@ -361,26 +361,46 @@ export function downloadExcalidraw(content: string): void {
 }
 
 /**
- * Download a PNG snapshot of the React Flow canvas.
+ * Download a high-quality PNG of the full diagram (all nodes, regardless of
+ * current viewport position / zoom level).
  *
- * Captures the `.react-flow` container, filtering out UI panels
- * (controls, minimap) so only the diagram is exported.
+ * Strategy:
+ *   - Capture `.react-flow__viewport` (no overflow:hidden clipping).
+ *   - Override its CSS transform so the entire bounding box of all graph nodes
+ *     starts at the top-left corner of the output image.
+ *   - Use pixelRatio: 3 so 12 px CSS text renders at 36 px in the output file
+ *     (clearly readable at any zoom).
  *
- * @param isDark - Current theme, used for background fill.
+ * @param isDark  - Current theme, for background fill colour.
+ * @param nodes   - All graph nodes; used to compute the bounding box.
  */
-export async function downloadImage(isDark: boolean): Promise<void> {
-  const rfEl = document.querySelector('.react-flow') as HTMLElement | null;
-  if (!rfEl) return;
+export async function downloadImage(isDark: boolean, nodes: GraphNode[]): Promise<void> {
+  const viewportEl = document.querySelector('.react-flow__viewport') as HTMLElement | null;
+  if (!viewportEl || nodes.length === 0) return;
 
-  const dataUrl = await toPng(rfEl, {
-    backgroundColor: isDark ? '#060b14' : '#f8fafc',
-    filter: node => {
-      if (!(node instanceof Element)) return true;
-      // Exclude control overlays from the exported image
-      if (node.classList.contains('react-flow__panel')) return false;
-      if (node.classList.contains('react-flow__minimap')) return false;
-      if (node.classList.contains('react-flow__controls')) return false;
-      return true;
+  const PADDING = 60;
+  const PIXEL_RATIO = 3;
+
+  // Bounding box in graph / canvas coordinate space
+  const allX = nodes.flatMap(n => [n.x, n.x + (n.width  ?? NODE_W)]);
+  const allY = nodes.flatMap(n => [n.y, n.y + (n.height ?? NODE_H)]);
+  const minX = Math.min(...allX) - PADDING;
+  const minY = Math.min(...allY) - PADDING;
+  const imgW = Math.round(Math.max(...allX) + PADDING - minX);
+  const imgH = Math.round(Math.max(...allY) + PADDING - minY);
+
+  // Shift viewport so (minX, minY) maps to (0, 0) in the output image.
+  // No extra scale — nodes render at their native CSS size, pixelRatio handles DPI.
+  const dataUrl = await toPng(viewportEl, {
+    backgroundColor: isDark ? '#060b14' : '#f1f5f9',
+    width: imgW,
+    height: imgH,
+    pixelRatio: PIXEL_RATIO,
+    style: {
+      width:  `${imgW}px`,
+      height: `${imgH}px`,
+      transform: `translate(${-minX}px, ${-minY}px)`,
+      transformOrigin: '0 0',
     },
   });
 
