@@ -10,10 +10,10 @@ export function NamespaceNode({ data }: NodeProps<RFNamespaceNode>) {
       style={{
         width: '100%',
         height: '100%',
-        border: `2px dashed ${isDark ? '#1e3a5f' : '#cbd5e1'}`,
+        border: `2px dashed ${isDark ? '#1e3a5f' : '#94a3b8'}`,
         borderRadius: 12,
         position: 'relative',
-        background: isDark ? 'rgba(15, 23, 42, 0.35)' : 'rgba(241, 245, 249, 0.5)',
+        background: isDark ? 'rgba(15, 23, 42, 0.35)' : 'rgba(226, 232, 240, 0.35)',
         pointerEvents: 'none',
       }}
     >
@@ -25,7 +25,7 @@ export function NamespaceNode({ data }: NodeProps<RFNamespaceNode>) {
           background: isDark ? '#060b14' : '#f8fafc',
           padding: '0 6px',
           fontSize: 10,
-          color: isDark ? '#334155' : '#94a3b8',
+          color: isDark ? '#334155' : '#64748b',
           letterSpacing: '0.06em',
           fontFamily: "'JetBrains Mono', monospace",
           userSelect: 'none',

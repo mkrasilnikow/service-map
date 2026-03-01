@@ -44,7 +44,7 @@ export function ServiceEdge({
   const edgeConfig = intType ? EDGE_TYPES[intType] : null;
   const customLabel = data?.label;
 
-  const strokeColor = selected ? '#f97316' : isDark ? '#334155' : '#94a3b8';
+  const strokeColor = selected ? '#f97316' : isDark ? '#334155' : '#64748b';
   const strokeWidth = selected ? 2 : 1.5;
 
   return (
@@ -80,7 +80,7 @@ export function ServiceEdge({
                     border: `1px solid ${edgeConfig.color}30`,
                   }
                 : {
-                    color: isDark ? '#475569' : '#94a3b8',
+                    color: isDark ? '#475569' : '#64748b',
                     fontSize: 10,
                   }),
             }}

@@ -19,6 +19,7 @@ export const NODE_TYPES: Record<NodeTypeKey, NodeTypeConfig> = {
   'spring-boot': {
     label: 'Spring Boot',
     color: '#60a5fa',
+    textLight: '#1d4ed8',
     bgLight: '#dbeafe',
     bgDark: '#0f2044',
     borderLight: '#3b82f6',
@@ -28,6 +29,7 @@ export const NODE_TYPES: Record<NodeTypeKey, NodeTypeConfig> = {
   nodejs: {
     label: 'Node.js',
     color: '#4ade80',
+    textLight: '#15803d',
     bgLight: '#dcfce7',
     bgDark: '#0a2010',
     borderLight: '#22c55e',
@@ -37,6 +39,7 @@ export const NODE_TYPES: Record<NodeTypeKey, NodeTypeConfig> = {
   mongodb: {
     label: 'MongoDB',
     color: '#86efac',
+    textLight: '#166534',
     bgLight: '#d1fae5',
     bgDark: '#0a2010',
     borderLight: '#4ade80',
@@ -46,6 +49,7 @@ export const NODE_TYPES: Record<NodeTypeKey, NodeTypeConfig> = {
   kafka: {
     label: 'Kafka',
     color: '#fb923c',
+    textLight: '#c2410c',
     bgLight: '#ffedd5',
     bgDark: '#2a1500',
     borderLight: '#f97316',
@@ -55,6 +59,7 @@ export const NODE_TYPES: Record<NodeTypeKey, NodeTypeConfig> = {
   redis: {
     label: 'Redis',
     color: '#f87171',
+    textLight: '#b91c1c',
     bgLight: '#fee2e2',
     bgDark: '#2a0f0f',
     borderLight: '#ef4444',
@@ -64,6 +69,7 @@ export const NODE_TYPES: Record<NodeTypeKey, NodeTypeConfig> = {
   postgresql: {
     label: 'PostgreSQL',
     color: '#38bdf8',
+    textLight: '#0369a1',
     bgLight: '#e0f2fe',
     bgDark: '#0a1e2e',
     borderLight: '#0ea5e9',
@@ -73,6 +79,7 @@ export const NODE_TYPES: Record<NodeTypeKey, NodeTypeConfig> = {
   external: {
     label: 'External',
     color: '#94a3b8',
+    textLight: '#475569',
     bgLight: '#f1f5f9',
     bgDark: '#1e293b',
     borderLight: '#94a3b8',
